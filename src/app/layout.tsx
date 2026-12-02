@@ -52,9 +52,7 @@ export const metadata: Metadata = {
     ],
   },
 
-  other: {
-    "fb:app_id": "TON_FACEBOOK_APP_ID",
-  },
+  
 };
 
 export const viewport: Viewport = {
