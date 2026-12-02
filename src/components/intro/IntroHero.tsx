@@ -1,7 +1,6 @@
 "use client";
 import { FooterLayer } from "./FooterLayer";
 import { ShowcaseLayer } from "./ShowcaseLayer";
-import dynamic from "next/dynamic";
 const TransformationGallery = dynamic(
   () => import("@/components/transformation/TransformationGallery").then((m) => ({ default: m.TransformationGallery })),
   { ssr: false, loading: () => null }
@@ -10,6 +9,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { resetIntro, introState } from "@/lib/introState";
 import { HERO_BLUR, HERO_DIM } from "@/lib/showcaseState";
+
+import dynamic from "next/dynamic";
 
 const Scene3D = dynamic(
   () => import("./ClapScene").then((m) => ({ default: m.ClapScene })),
@@ -110,7 +111,7 @@ export function IntroHero() {
         defaults: { ease: "power3.out" },
         onComplete: () => {
           setDone(true);
-          (window as { __introDone?: boolean }).__introDone = true;
+          (window as any).__introDone = true;
           // Débloque le scroll (écouté par <SmoothScroll />)
           window.dispatchEvent(new Event("intro:done"));
         },
@@ -168,16 +169,16 @@ export function IntroHero() {
       const after = "clap+=4.15";
       tl.to(
         ".glass-tr",
-        { clipPath: "inset(0% 0% 100% 100%)", duration: 0.75, ease: "power4.inOut" },
+        { clipPath: "inset(0% 0% 100% 100%)", duration: 0.85, ease: "power4.inOut" },
         after
       );
       tl.to(
         ".glass-bl",
-        { clipPath: "inset(100% 100% 0% 0%)", duration: 0.75, ease: "power4.inOut" },
+        { clipPath: "inset(100% 100% 0% 0%)", duration: 0.85, ease: "power4.inOut" },
         after
       );
       tl.to(".trait", { opacity: 0, duration: 0.25 }, after);
-      tl.to(".title-end", { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, `${after}+=0.15`);
+      tl.to(".title-end", { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, "-=0.25");
       tl.to(".title-end__line", { scaleX: 1, opacity: 1, duration: 0.9, ease: "power3.inOut" }, "<+=0.08");
     }, scope);
 
@@ -194,7 +195,7 @@ export function IntroHero() {
           floutée et assombrie) apparaît par-dessus en fondu : l'effet « luminosité
           baissée ». C'est un calque DOM sous le canvas WebGL : il n'a aucun effet
           sur les images. Réglages : HERO_DIM / HERO_BLUR dans lib/showcaseState.ts */}
-       <div className="hero-media absolute inset-0 overflow-hidden will-change-transform">
+      <div className="hero-media absolute inset-0 overflow-hidden will-change-transform">
         <img
           src="/images/hero.webp"
           alt="Fèmi — affiche du film"
@@ -233,12 +234,10 @@ export function IntroHero() {
       {/* Trait de lumière (animé par la timeline, style dans globals.css) */}
       <div className="trait" />
 
-      {/* Clap 3D au-dessus du damier (desktop uniquement). Démonté une fois l'intro finie */}
-      {webgl && !done && (
-        <div className="pointer-events-none absolute inset-0 z-10">
-          <Scene3D />
-        </div>
-      )}
+      {/* Clap 3D au-dessus du damier. Démonté une fois l'intro finie : libère un contexte WebGL */}
+      <div className="pointer-events-none absolute inset-0 z-10">
+        {webgl && !done && <Scene3D />}
+      </div>
 
       <aside className="glass-panel glass-tr top-3 right-3 w-[min(86vw,290px)] p-4 sm:top-5 sm:right-5 md:top-8 md:right-8 md:w-[min(86vw,320px)] md:p-6">
         <div className="space-y-3">
@@ -347,7 +346,7 @@ export function IntroHero() {
               window.dispatchEvent(new Event("intro:done"));
             }
           }}
-          className="absolute bottom-4 right-3 z-30 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-xs font-medium text-[#f4f1ea] backdrop-blur-sm transition hover:bg-black/60 md:bottom-8 md:right-8"
+          className="absolute bottom-4 right-3 z-30 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/65 md:bottom-8 md:right-8"
         >
           Passer
         </button>

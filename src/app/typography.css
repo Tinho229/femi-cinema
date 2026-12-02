@@ -56,7 +56,8 @@
 
 .footer-layer .contact-footer :is(p, li, small, label, dt) {
   letter-spacing: 0;
-  color: var(--tx-muted);
+  color: #ffffff;
+  font-weight: 500;
 }
 
 .footer-layer .contact-footer :is(strong, b) {

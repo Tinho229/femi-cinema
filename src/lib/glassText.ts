@@ -12,7 +12,7 @@ import type { Note } from "./showcaseContent";
 export const GLASS_TEXT_W = 1408;
 export const GLASS_TEXT_H = Math.round(GLASS_TEXT_W / CARD_ASPECT);
 
-const PAD = 64;
+const PAD = 56;
 const INK = "255, 255, 255";
 const MUTED = 0.95;
 const BODY_ALPHA = 1;
@@ -117,19 +117,19 @@ export function drawGlassText(canvas: HTMLCanvasElement, note: Note) {
   ctx.shadowBlur = 6;
   ctx.shadowOffsetY = 2;
 
-  const eyebrowSize = 56;
-  const footSize = 52;
+  const eyebrowSize = 60;
+  const footSize = 56;
   let y = PAD;
 
   // Surtitre
   ctx.font = `500 ${eyebrowSize}px ${bodyFamily}`;
   ctx.fillStyle = `rgba(${INK}, ${MUTED})`;
   ctx.fillText(sentenceCase(note.eyebrow), PAD, y + eyebrowSize * 0.85);
-  y += eyebrowSize * 0.85 + 24;
+  y += eyebrowSize * 0.85 + 20;
 
   // Titre : Frigg Café, jusqu'à 2 lignes, la taille s'adapte
-  const titleLineHeight = 1.06;
-  const title = fit(ctx, note.title, 400, display, maxW, 250, 2, titleLineHeight, 132, 82);
+  const titleLineHeight = 1.05;
+  const title = fit(ctx, note.title, 400, display, maxW, 250, 2, titleLineHeight, 132, 84);
   ctx.font = `400 ${title.size}px ${display}`;
   ctx.fillStyle = `rgb(${INK})`;
   title.lines.forEach((line, n) => {
@@ -140,8 +140,8 @@ export function drawGlassText(canvas: HTMLCanvasElement, note: Note) {
   // Filet
   ctx.shadowColor = "transparent";
   ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-  ctx.fillRect(PAD, y + 16, 92, 3);
-  y += 16 + 3 + 26;
+  ctx.fillRect(PAD, y + 14, 92, 3);
+  y += 14 + 3 + 22;
   ctx.shadowColor = "rgba(0, 0, 0, 0.92)";
 
   // Pied de carte, calé en bas
@@ -151,9 +151,9 @@ export function drawGlassText(canvas: HTMLCanvasElement, note: Note) {
   ctx.fillText(note.foot, PAD, footY);
 
   // Corps : prend la place restante entre le filet et le pied
-  const bodyBottom = footY - footSize - 26;
-  const bodyLineHeight = 1.22;
-  const body = fit(ctx, note.body, 400, bodyFamily, maxW, bodyBottom - y, 7, bodyLineHeight, 62, 44);
+  const bodyBottom = footY - footSize - 22;
+  const bodyLineHeight = 1.2;
+  const body = fit(ctx, note.body, 400, bodyFamily, maxW, bodyBottom - y, 7, bodyLineHeight, 68, 48);
   ctx.font = `400 ${body.size}px ${bodyFamily}`;
   ctx.fillStyle = `rgba(${INK}, ${BODY_ALPHA})`;
   body.lines.forEach((line, n) => {

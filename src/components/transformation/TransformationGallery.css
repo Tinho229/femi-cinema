@@ -67,7 +67,7 @@
     align-items: center;
     gap: 8px;
     margin: 0;
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 500;
     color: var(--tg-muted);
 }
@@ -286,32 +286,32 @@
     }
 
     .tg-dial__nums {
-    position: absolute;
-    top: 4%;
-    left: 2%;
-    z-index: 2;
-    display: grid;
-    place-items: start;
-}
+        position: absolute;
+        top: 4%;
+        left: 2%;
+        z-index: 2;
+        display: grid;
+        place-items: start;
+    }
 
-.tg-dial__num {
-    grid-area: 1 / 1;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(46px, 5.2vw, 76px);
-    line-height: 1;
-    color: #ffffff;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
-    will-change: transform, opacity;
-}
+    .tg-dial__num {
+        grid-area: 1 / 1;
+        font-family: var(--font-display), Georgia, serif;
+        font-size: clamp(46px, 5.2vw, 76px);
+        line-height: 1;
+        color: #ffffff;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+        will-change: transform, opacity;
+    }
 
-.tg-dial__num span {
-    font-family: var(--font-body), sans-serif;
-    font-size: clamp(14px, 1.2vw, 18px);
-    color: rgba(255, 255, 255, 0.72);
-    letter-spacing: 0.08em;
-}
+    .tg-dial__num span {
+        font-family: var(--font-body), sans-serif;
+        font-size: clamp(14px, 1.2vw, 18px);
+        color: rgba(255, 255, 255, 0.72);
+        letter-spacing: 0.08em;
+    }
 
-.tg-dial__center {
+    .tg-dial__center {
         width: 56%;
         margin-left: auto;
         margin-right: 3%;
@@ -339,5 +339,6 @@
     .tg-meta {
         gap: 4px 12px;
         font-size: 11.5px;
+       
     }
 }

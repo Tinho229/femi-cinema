@@ -92,11 +92,11 @@ export function TransformationGallery() {
 
                 <dl className="tg-meta">
                   <div>
-                    <dt>Focus :</dt>
+                    <dt >Focus :</dt>
                     <dd>{item.program}</dd>
                   </div>
                   <div>
-                    <dt>Impact :</dt>
+                    <dt >Impact :</dt>
                     <dd>{item.result}</dd>
                   </div>
                   <div>

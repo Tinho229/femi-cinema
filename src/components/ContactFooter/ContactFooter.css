@@ -166,14 +166,16 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   color: #ffffff;
 }
 
 .cf-opening__day {
   flex-shrink: 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 13.5px;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 500;
   letter-spacing: 0.4px;
 }
 
@@ -189,9 +191,10 @@
 }
 
 .cf-opening__ticket-title {
-  font-size: 12.5px;
+  font-size: 13.5px;
+  font-weight: 500;
   letter-spacing: 0.9px;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
   margin: 0 0 6px;
   text-transform: uppercase;
 }
@@ -202,12 +205,13 @@
 }
 
 .cf-opening__table tr+tr td {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .cf-opening__table td {
   padding: 4px 2px;
-  font-size: 14px;
+  font-size: 14.5px;
+  font-weight: 500;
   color: #ffffff;
 }
 
@@ -219,8 +223,8 @@
 .cf-opening__price {
   text-align: right;
   font-weight: 700;
-  font-size: 14.5px;
-  color: #fff3cc;
+  font-size: 15.5px;
+  color: #ffffff;
 }
 
 /* Reservation */
@@ -232,20 +236,21 @@
   flex-wrap: wrap;
   gap: 6px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .cf-opening__res-label {
-  font-size: 12.5px;
+  font-size: 13.5px;
+  font-weight: 500;
   letter-spacing: 0.7px;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
   text-transform: uppercase;
 }
 
 .cf-opening__res-phone {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
-  color: #fff3cc;
+  color: #ffffff;
   letter-spacing: 0.5px;
   text-decoration: none;
 }
@@ -257,9 +262,10 @@
 /* Tagline */
 .cf-opening__tagline {
   margin: 6px 0 0;
-  font-size: 12.5px;
+  font-size: 14.5px;
+  font-weight: 500;
   letter-spacing: 0.4px;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
   font-style: italic;
   text-align: center;
 }
@@ -306,7 +312,7 @@
 
 .cf-intention__body {
   max-width: 38ch;
-  font-size: clamp(14px, 1.15vw, 16px);
+  font-size: clamp(15.5px, 1.3vw, 18px);
   line-height: 1.65;
   color: #ffffff;
   margin: 0;
@@ -355,10 +361,11 @@
 /* Adresse affichée AVANT le numéro de téléphone */
 .cf-contact__address {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.5;
   text-align: right;
-  color: rgba(255, 255, 255);
+  color: #ffffff;
 }
 
 .cf-contact__list {
@@ -372,17 +379,19 @@
 
 .cf-contact__row {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-columns: 94px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   color: #ffffff;
 }
 
 .cf-contact__label {
-  font-size: 12.5px;
+  font-size: 13.5px;
+  font-weight: 500;
   letter-spacing: 0.8px;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
 }
 
 .cf-contact__value {
@@ -516,7 +525,7 @@
   }
 
   .cf-intention__body {
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.5;
   }
 
@@ -531,7 +540,9 @@
 
   .cf-opening__row,
   .cf-opening__day {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
   }
 
   .cf-opening__tickets {
@@ -540,11 +551,16 @@
 
   .cf-opening__ticket-title {
     margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
   }
 
   .cf-opening__table td {
     padding: 2px 2px;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
   }
 
   .cf-opening__reservation {
@@ -552,9 +568,17 @@
     padding-top: 5px;
   }
 
+  .cf-opening__res-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
   .cf-opening__tagline {
     margin-top: 3px;
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
   }
 
   .cf-contact__intro {
@@ -590,7 +614,7 @@
   }
 
   .cf-visual {
-    width: min(100%, 340px);
+    width: min(100%, 260px);
     height: auto;
     min-height: 0;
     max-height: none;
@@ -665,36 +689,42 @@
   }
 
   .cf-opening__row {
-    font-size: 14.5px;
+    font-size: 15.5px;
+    font-weight: 500;
     gap: 8px;
   }
 
   .cf-opening__day {
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
   }
 
   .cf-opening__ticket-title {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .cf-opening__table td {
-    font-size: 14.5px;
+    font-size: 15px;
+    font-weight: 500;
   }
 
   .cf-opening__price {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .cf-opening__res-label {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .cf-opening__res-phone {
-    font-size: 15.5px;
+    font-size: 16px;
   }
 
   .cf-opening__tagline {
-    font-size: 13px;
+    font-size: 15px;
+    font-weight: 500;
   }
 
   .cf-card__title {
@@ -735,5 +765,80 @@
     min-height: 46px;
     padding: 6px 10px;
     border-radius: 14px;
+  }
+}
+
+/* Petits téléphones (<= 390px de large ou <= 700px de haut) */
+@media (max-width: 700px) and (max-height: 700px), (max-width: 390px) {
+  .contact-footer {
+    padding: 8px 8px 68px;
+    gap: 8px;
+  }
+
+  .cf-right {
+    min-height: calc(100dvh - 76px);
+    grid-template-rows: auto minmax(150px, 1fr);
+    gap: 8px;
+  }
+
+  .cf-map {
+    min-height: 150px;
+  }
+
+  .cf-opening {
+    padding: 10px 12px;
+  }
+
+  .cf-card__title {
+    font-size: 18px;
+  }
+
+  .cf-opening__list {
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .cf-opening__row {
+    font-size: 14px;
+  }
+
+  .cf-opening__day {
+    font-size: 13.5px;
+  }
+
+  .cf-opening__tickets {
+    margin-top: 6px;
+  }
+
+  .cf-opening__ticket-title {
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .cf-opening__table td {
+    padding: 3px 2px;
+    font-size: 14px;
+  }
+
+  .cf-opening__price {
+    font-size: 14.5px;
+  }
+
+  .cf-opening__reservation {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .cf-opening__res-label {
+    font-size: 13px;
+  }
+
+  .cf-opening__res-phone {
+    font-size: 15px;
+  }
+
+  .cf-opening__tagline {
+    font-size: 13.5px;
+    margin-top: 4px;
   }
 }
