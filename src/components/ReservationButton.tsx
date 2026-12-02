@@ -12,7 +12,10 @@ const TYPES = ["Standard", "VIP", "Prestige"];
 
 export default function ReservationButton() {
   const [open, setOpen] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return (window as { __introDone?: boolean }).__introDone === true;
+  });
   const [compact, setCompact] = useState(false);
   const [section, setSection] = useState<{ inShowcase: boolean; inFooter: boolean }>({
     inShowcase: false,
@@ -22,7 +25,6 @@ export default function ReservationButton() {
   useEffect(() => {
     const show = () => setVisible(true);
     window.addEventListener("intro:done", show);
-    if ((window as { __introDone?: boolean }).__introDone) setVisible(true);
     const onSection = (e: Event) => {
       const detail = (e as CustomEvent<{ inShowcase: boolean; inFooter: boolean }>).detail;
       if (detail) setSection(detail);
@@ -81,7 +83,7 @@ export default function ReservationButton() {
         : parts[0];
     const pickupText =
       pickup === "reception"
-        ? "récupérerai mes tickets à la réception de l'Hôtel Mavilla"
+        ? "récupérerai mes tickets à la réception de l&apos;Hôtel Mavilla"
         : `me faire livrer à ${address}`;
     const msg = `Bonjour, je souhaite réserver ${ticketsText}, soit un montant total de ${total} F CFA. Je procéderai au paiement par ${payment} et ${pickupText}. La réservation est au nom de ${name}`;
     const phone = process.env.NEXT_PUBLIC_RESERVATION_WHATSAPP || "2290164458812";
@@ -235,7 +237,7 @@ export default function ReservationButton() {
                     checked={pickup === "reception"}
                     onChange={() => setPickup("reception")}
                   />
-                  À la réception de l'Hôtel Mavilla
+                  À la réception de l&apos;Hôtel Mavilla
                 </label>
                 <label className="flex items-center gap-2 text-sm">
                   <input
