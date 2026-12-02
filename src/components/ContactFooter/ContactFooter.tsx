@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { footerData } from "./footerData";
+import { PROJECTS } from "@/lib/showcaseContent";
 import "./ContactFooter.css";
 
 export default function ContactFooter() {
@@ -60,19 +61,14 @@ export default function ContactFooter() {
         </section>
 
 
-        {/* Gallery */}
-        <section className="cf-gallery" aria-label="Galerie du film">
-          {footerData.gallery.map((photo) => (
-            <div className="cf-gallery__item" key={photo.src}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 700px) 45vw, (max-width: 1100px) 25vw, 18vw"
-                style={{ objectPosition: photo.position }}
-              />
-            </div>
-          ))}
+        {/* Note d'intention (remplace les 4 images du footer) */}
+        <section className="cf-card cf-intention">
+          <h3 className="cf-card__title">NOTE D’INTENTION</h3>
+          <div className="cf-intention__content">
+            <p className="cf-intention__title">{PROJECTS[4].note.title}</p>
+            <p className="cf-intention__body">{PROJECTS[4].note.body}</p>
+          </div>
+          <p className="cf-intention__foot">{PROJECTS[4].note.foot}</p>
         </section>
         
 
@@ -99,6 +95,12 @@ export default function ContactFooter() {
           <h3 className="cf-card__title">{footerData.contactTitle}</h3>
 
           <div className="cf-contact__list">
+            <div className="cf-contact__row">
+              <span className="cf-contact__label">{footerData.addressLabel}</span>
+              <span className="cf-contact__address">
+                Nous vous accueillons à {footerData.address[0]}
+              </span>
+            </div>
             <div className="cf-contact__row">
               <span className="cf-contact__label">{footerData.phoneLabel}</span>
               <a href={`tel:${footerData.phone}`}>{footerData.phone}</a>

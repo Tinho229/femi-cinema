@@ -2,14 +2,16 @@
    MAIN GRID
 ================================ */
 
+/* Espace réservé en bas pour le bouton (desktop uniquement, défini plus bas) */
 .contact-footer {
+  --cf-button-space: 0px;
   width: 100%;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: clamp(220px, min(25vw, calc((100dvh - 32px) * 726 / 1080)), 360px) minmax(0, 1fr);
+  grid-template-columns: clamp(220px, min(25vw, calc((100dvh - 32px - var(--cf-button-space)) * 726 / 1080)), 360px) minmax(0, 1fr);
   align-items: stretch;
   gap: 16px;
-  padding: 16px;
+  padding: 16px 16px calc(16px + var(--cf-button-space));
   color: #ffffff;
   font-family: var(--font-body), Arial, sans-serif;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92);
@@ -28,6 +30,7 @@
 .cf-visual,
 .cf-card,
 .cf-gallery,
+.cf-intention,
 .cf-legal__cell {
   position: relative;
   min-width: 0;
@@ -95,15 +98,18 @@
 
 /* ================================
    RIGHT GRID
+   Desktop : 2 lignes strictement égales (pas de 3e ligne),
+   l'image de gauche a donc exactement la hauteur des 2 rangées.
 ================================ */
 
 .cf-right {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 52px;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 16px;
   min-width: 0;
-  min-height: calc(100dvh - 32px);
+  height: 100%;
+  min-height: calc(100dvh - 32px - var(--cf-button-space));
 }
 
 /* ================================
@@ -117,14 +123,24 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 100%;
 }
 
 .cf-card {
   background: rgba(6, 6, 6, 0.16);
+  height: 100%;
 }
 
 .cf-map {
   background: transparent;
+}
+
+/* Cards de même hauteur, contenu jamais débordant */
+.cf-opening,
+.cf-intention,
+.cf-contact {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .cf-card__title {
@@ -249,31 +265,49 @@
 }
 
 /* ================================
-   GALLERY 2x2
+   NOTE D'INTENTION
 ================================ */
 
-.cf-gallery {
+.cf-intention {
   grid-column: 2;
   grid-row: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  overflow: visible;
-  border: none;
-  border-radius: 0;
+  padding: clamp(14px, 2vh, 22px) 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.cf-gallery__item {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+.cf-intention__content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
 }
 
-.cf-gallery__item img {
-  object-fit: cover;
+.cf-intention__title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0;
+}
+
+.cf-intention__body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.cf-intention__foot {
+  margin-top: 12px;
+  font-size: 12.5px;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+  text-align: center;
 }
 
 /* ================================
@@ -313,6 +347,16 @@
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
+}
+
+/* Adresse affichée AVANT le numéro de téléphone */
+.cf-contact__address {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-style: italic;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .cf-contact__list {
@@ -421,13 +465,29 @@
   color: #ffffff;
 }
 
+/* ================================
+   DESKTOP : espace du bouton (52px + 16px de gap)
+================================ */
+
+@media (min-width: 1101px) {
+  .contact-footer {
+    --cf-button-space: 68px;
+  }
+}
+
+/* ================================
+   DESKTOP BAS (écrans peu hauts)
+================================ */
+
 @media (max-height: 760px) and (min-width: 1101px) {
   .contact-footer {
-    grid-template-columns: clamp(220px, min(25vw, calc((100dvh - 24px) * 726 / 1080)), 360px) minmax(0, 1fr);
+    --cf-button-space: 56px;
+    /* 44px + 12px de gap */
+    grid-template-columns: clamp(220px, min(25vw, calc((100dvh - 24px - var(--cf-button-space)) * 726 / 1080)), 360px) minmax(0, 1fr);
     min-height: 100dvh;
     height: 100dvh;
     gap: 12px;
-    padding: 12px 16px;
+    padding: 12px 16px calc(12px + var(--cf-button-space));
   }
 
   .cf-visual {
@@ -438,8 +498,8 @@
 
   .cf-right {
     min-height: 0;
-    height: calc(100dvh - 24px);
-    grid-template-rows: minmax(0, auto) minmax(0, 1fr) 44px;
+    height: calc(100dvh - 24px - var(--cf-button-space));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -485,6 +545,12 @@
     font-size: 12px;
   }
 
+  .cf-contact__intro {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
   .cf-contact__list {
     gap: 10px;
     margin-top: 8px;
@@ -500,6 +566,10 @@
     display: none;
   }
 }
+
+/* ================================
+   TABLETTE
+================================ */
 
 @media (max-width: 1100px) {
   .contact-footer {
@@ -519,7 +589,7 @@
 
   .cf-right {
     min-height: 0;
-    grid-template-rows: minmax(260px, auto) minmax(260px, auto) 60px;
+    grid-template-rows: repeat(2, minmax(260px, 1fr)) 60px;
   }
 }
 
@@ -530,8 +600,8 @@
 @media (max-width: 700px) {
   .contact-footer {
     /* Sur mobile, hauteur = auto (le contenu dicte la taille).
-       min-height 100dvh garantit qu'on remplit au moins l'Ã©cran,
-       mais n'empÃªche pas l'expansion si le contenu est plus grand. */
+       min-height 100dvh garantit qu'on remplit au moins l'écran,
+       mais n'empêche pas l'expansion si le contenu est plus grand. */
     min-height: 100dvh;
     height: auto;
     padding: 10px;
@@ -540,7 +610,8 @@
   }
 
   .cf-visual,
-  .cf-gallery {
+  .cf-gallery,
+  .cf-intention {
     display: none;
   }
 
