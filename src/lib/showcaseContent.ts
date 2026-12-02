@@ -37,9 +37,10 @@ export const PROJECTS: readonly Project[] = [
     src: "/images/projects/p2.webp",
     note: {
       eyebrow: "SYNOPSIS",
-      title: "La fracture",
-      body: "Peu à peu, Ola révèle un visage violent et dominateur. Les disputes deviennent des scènes de peur, les humiliations se multiplient et les enfants assistent, impuissants, aux souffrances de leur mère.",
-      foot: "Synopsis — Prise 02",
+      title: "La rue pour refuge",
+      body: "Ola finit par s’approprier les biens de Sènan et la chasse du foyer avec les enfants. Sènan affronte la faim, l’exclusion et l’incertitude du lendemain sous les yeux de Fèmi, alors âgée de onze ans.",
+      foot: "Synopsis — Prise 03",
+    
     },
   },
   {
