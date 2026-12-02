@@ -46,7 +46,7 @@
     inset: 0;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
     grid-template-rows: 100%;
     align-items: center;
     padding: 0 4.5% 0 3.5%;
@@ -114,7 +114,7 @@
 
 .tg-lead {
     margin: 24px 0 0;
-    max-width: 26ch;
+    max-width: 34ch;
     font-size: clamp(15px, 1.35vw, 20px);
     line-height: 1.32;
     color: var(--tg-muted);
@@ -132,8 +132,11 @@
 .tg-dial {
     position: relative;
     height: 85dvh;
-    width: min(100%, 540px);
+    width: auto;
+    aspect-ratio: 460 / 600;
+    max-width: 100%;
     margin-left: auto;
+    margin-right: clamp(16px, 4vw, 64px);
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -176,11 +179,11 @@
 .tg-dial__center {
     position: relative;
     z-index: 2;
-    width: min(56%, 450px);
+    width: 62%;
     margin-left: auto;
     margin-right: 3%;
-    padding-left: 14px;
-    min-height: 240px;
+    padding-left: 10px;
+    min-height: 220px;
     display: grid;
     place-items: center;
 }
@@ -208,9 +211,9 @@
 
 .tg-quote {
     margin: 0;
-    font-size: clamp(18px, 2.1vw, 30px);
+    font-size: clamp(15px, 1.65vw, 24px);
     font-weight: 500;
-    line-height: 1.22;
+    line-height: 1.24;
     letter-spacing: -0.01em;
     color: var(--tg-quote);
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
@@ -271,6 +274,8 @@
     .tg-dial {
         height: 100%;
         width: 100%;
+        aspect-ratio: auto;
+        margin-right: 0;
         min-height: 0;
         justify-content: flex-end;
     }

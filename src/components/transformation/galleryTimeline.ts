@@ -4,19 +4,20 @@ import { addTextReveal } from "@/lib/textReveal";
 /* Durées en unités de timeline (1 unité = SCROLL_PER_UNIT % d'écran de scroll,
    voir ShowcaseLayer.tsx). */
 export const GALLERY_TIMING = {
-  enter: 1.4,
-  hold: 0.45,
-  rise: 0.95,
-  exit: 1.4,
+  enter: 1.8,
+  hold: 1.25,
+  rise: 1.65,
+  exit: 1.8,
   overlap: 0.45,
 } as const;
 
-const CX = 340;
+const CX = 440;
 const CY = 300;
-const R = 270;
-// Angles sur le demi-cercle gauche (π = tout à gauche ; 2π/3 = haut ; 4π/3 = bas)
-const START_ANGLE = (2 * Math.PI) / 3;
-const END_ANGLE = (4 * Math.PI) / 3;
+const RX = 350;
+const RY = 280;
+// Angles sur l'arc gauche (π = tout à gauche ; 2π/3 = haut/bas ; 4π/3 = opposé)
+const START_ANGLE = (4 * Math.PI) / 3;
+const END_ANGLE = (2 * Math.PI) / 3;
 
 export function addGalleryTimeline(tl: gsap.core.Timeline, root: HTMLElement) {
   const layer = root.querySelector<HTMLElement>(".tg-layer");
@@ -47,8 +48,8 @@ export function addGalleryTimeline(tl: gsap.core.Timeline, root: HTMLElement) {
   const setOrbAt = (p: number) => {
     if (!orb) return;
     const angle = START_ANGLE + (END_ANGLE - START_ANGLE) * p;
-    orb.setAttribute("cx", (CX + R * Math.cos(angle)).toFixed(2));
-    orb.setAttribute("cy", (CY + R * Math.sin(angle)).toFixed(2));
+    orb.setAttribute("cx", (CX + RX * Math.cos(angle)).toFixed(2));
+    orb.setAttribute("cy", (CY + RY * Math.sin(angle)).toFixed(2));
   };
   setOrbAt(0);
 

@@ -91,10 +91,10 @@ void main() {
   float inside = clamp(dEdge + 0.5, 0.0, 1.0);
 
   // --- ombre portée
-  vec2 qs = q + vec2(0.0, uPad * 0.45);
+  vec2 qs = q + vec2(0.0, uPad * 0.3);
   vec2 ds = max(vec2(0.0), max(-qs, qs - uSize));
   float sh = 1.0 - smoothstep(0.0, uPad, length(ds));
-  float shadow = sh * sh * 0.5;
+  float shadow = sh * sh * 0.14;
 
   // --- brisure : on remplace g (point du verre à dessiner) par le point
   //     d'origine du carré en cours de rétrécissement

@@ -44,27 +44,27 @@ export function TransformationGallery() {
           {/* Demi-cercle occupant ~85 % de la hauteur avec cercle transparent sur son périmètre */}
           <svg
             className="tg-dial__svg"
-            viewBox="0 0 360 600"
+            viewBox="0 0 460 600"
             preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
-            {/* Arc demi-cercle (centre à x=340, y=300, rayon=270, côté gauche) */}
+            {/* Arc demi-cercle élargi vers la gauche (centre x=440, y=300, rx=350, ry=280) */}
             <path
-              d="M 340 30 A 270 270 0 0 0 340 570"
+              d="M 440 20 A 350 280 0 0 0 440 580"
               fill="none"
               stroke="rgba(255, 255, 255, 0.28)"
               strokeWidth="1.5"
             />
             {/* Repères discrets pour les 3 témoignages sur l'arc */}
-            <circle cx="205" cy="66.2" r="3.5" fill="rgba(255, 255, 255, 0.45)" />
-            <circle cx="70" cy="300" r="3.5" fill="rgba(255, 255, 255, 0.45)" />
-            <circle cx="205" cy="533.8" r="3.5" fill="rgba(255, 255, 255, 0.45)" />
+            <circle cx="265" cy="57.5" r="3.5" fill="rgba(255, 255, 255, 0.45)" />
+            <circle cx="90" cy="300" r="3.5" fill="rgba(255, 255, 255, 0.45)" />
+            <circle cx="265" cy="542.5" r="3.5" fill="rgba(255, 255, 255, 0.45)" />
 
             {/* Cercle transparent visible par ses bords qui glisse sur le périmètre */}
             <circle
               className="tg-dial__orb"
-              cx="205"
-              cy="66.2"
+              cx="265"
+              cy="57.5"
               r="16"
               fill="transparent"
               stroke="#ffffff"
