@@ -37,13 +37,9 @@ function metrics(W: number, H = 900) {
   const stacked = isStackedViewport(W, H);
   let w: number;
   if (stacked) {
-    // Sur mobile portrait : carte large (~86 % largeur) bornée par la hauteur disponible
-    // pour loger les titres, la rangée images, la rangée verres et la barre de progression.
     const maxByHeight = Math.max(160, (H - 165) * 0.42 * CARD_ASPECT);
     w = Math.min(W * LAYOUT.wMobile, maxByHeight);
   } else if (W < 1200) {
-    // Tablette / petit écran / mobile paysage : agrandit la carte proportionnellement
-    // pour préserver la lisibilité des textes dans les verres, borné par la hauteur.
     const ratio = W < 768 ? 0.34 : LAYOUT.w;
     const maxByHeight = Math.max(160, H * 0.56 * CARD_ASPECT);
     w = Math.min(W * ratio, maxByHeight);
@@ -57,9 +53,7 @@ function metrics(W: number, H = 900) {
   return { stacked, w, h, g, pitch: w + g, rowGap };
 }
 
-/** Zone d'un côté, en px, origine au centre de l'écran, y vers le haut.
-    Sert à centrer la légende et les filtres : desktop = moitié d'écran
-    visible, mobile portrait = une rangée pleine largeur. */
+/** Zone d'un côté, en px, origine au centre de l'écran, y vers le haut. */
 export function blockRect(kind: Kind, W: number, H = 900) {
   const m = metrics(W, H);
   if (!m.stacked) {
@@ -71,13 +65,12 @@ export function blockRect(kind: Kind, W: number, H = 900) {
 
 /** Place et taille (px, origine au centre, y vers le haut) de la carte `index`
     d'un côté. `spread` : 0 = rassemblées vers le centre, 1 = en place. */
-export function slotRect(kind: Kind, index: number, W: number, spread = 1, H = 900, step = 0) {
+export function slotRect(kind: Kind, index: number, W: number, spread = 1, H = 900) {
   const m = metrics(W, H);
   let x: number;
   let y = 0;
   if (m.stacked) {
-    // Sur mobile portrait : défilement horizontal simple de la 1re carte jusqu'à la dernière
-    x = (index - step) * m.pitch;
+    x = 0;
     y = blockRect(kind, W, H).y;
     return { x, y, w: m.w, h: m.h };
   } else {

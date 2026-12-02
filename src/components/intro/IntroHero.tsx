@@ -9,7 +9,6 @@ const TransformationGallery = dynamic(
 import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { resetIntro, introState } from "@/lib/introState";
-import { isStackedViewport } from "@/lib/showcaseLayout";
 import { HERO_BLUR, HERO_DIM } from "@/lib/showcaseState";
 
 const Scene3D = dynamic(
@@ -76,9 +75,8 @@ export function IntroHero() {
   const tiles = useMemo(() => buildTiles(), []);
 
   useEffect(() => {
-    const mobile = isStackedViewport(window.innerWidth, window.innerHeight);
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!mobile) setWebgl(true);
+    setWebgl(true);
   }, []);
 
   useEffect(() => {
@@ -95,8 +93,7 @@ export function IntroHero() {
     const scope = root.current;
     if (!scope) return;
 
-    const mobile = isStackedViewport(window.innerWidth, window.innerHeight);
-    if (!mobile) resetIntro();
+    resetIntro();
     setDone(false);
 
     const ctx = gsap.context(() => {
@@ -120,9 +117,7 @@ export function IntroHero() {
       });
       tlRef.current = tl;
 
-      if (!mobile) {
-        tl.to(introState, { scale: 1, duration: 1.15, ease: "back.out(1.5)" }, 0.2);
-      }
+      tl.to(introState, { scale: 1, duration: 1.15, ease: "back.out(1.5)" }, 0.2);
       tl.to(
         ".glass-tr",
         { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "power4.inOut" },
@@ -135,19 +130,17 @@ export function IntroHero() {
       );
       tl.to(".char", { yPercent: 0, stagger: 0.01, duration: 0.65 }, 1.05);
 
-      tl.addLabel("clap", mobile ? 9 : 7);
-      if (!mobile) {
-        tl.to(introState, { open: 0, duration: 0.16, ease: "power4.in" }, "clap")
-          .to(introState, { open: 0.1, duration: 0.07, ease: "power2.out" })
-          .to(introState, { open: 0, duration: 0.08, ease: "power3.in" });
+      tl.addLabel("clap", 7);
+      tl.to(introState, { open: 0, duration: 0.16, ease: "power4.in" }, "clap")
+        .to(introState, { open: 0.1, duration: 0.07, ease: "power2.out" })
+        .to(introState, { open: 0, duration: 0.08, ease: "power3.in" });
 
-        tl.fromTo(
-          introState,
-          { shake: 1 },
-          { shake: 0, duration: 0.5, ease: "power2.out", immediateRender: false },
-          "clap+=0.16"
-        );
-      }
+      tl.fromTo(
+        introState,
+        { shake: 1 },
+        { shake: 0, duration: 0.5, ease: "power2.out", immediateRender: false },
+        "clap+=0.16"
+      );
       // immediateRender: false -> le flash ne s'affiche PAS dès le début
       tl.fromTo(
         ".flash",
@@ -155,13 +148,11 @@ export function IntroHero() {
         { opacity: 0, duration: 0.42, immediateRender: false },
         "clap+=0.16"
       );
-      if (!mobile) {
-        tl.to(
-          introState,
-          { scale: 0, spin: Math.PI * 0.7, duration: 0.7, ease: "back.in(1.5)" },
-          "clap+=0.75"
-        );
-      }
+      tl.to(
+        introState,
+        { scale: 0, spin: Math.PI * 0.7, duration: 0.7, ease: "back.in(1.5)" },
+        "clap+=0.75"
+      );
 
       tl.to(".trait", { opacity: 0.95, duration: 0.18 }, "clap+=1.05");
       tl.to(".trait", { scaleX: 0, duration: 2.6, ease: "power2.inOut" }, "clap+=1.12");

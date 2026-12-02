@@ -1,10 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { showcaseState } from "@/lib/showcaseState";
-import { MAX_STEP, blockRect, isStackedViewport } from "@/lib/showcaseLayout";
+import { MAX_STEP, blockRect } from "@/lib/showcaseLayout";
 import { PROJECTS } from "@/lib/showcaseContent";
 import { addGalleryTimeline } from "@/components/transformation/galleryTimeline";
 
@@ -79,16 +79,6 @@ function paintWipe(el: HTMLElement, t: number, width: number) {
 
 export function ShowcaseLayer() {
   const layer = useRef<HTMLDivElement>(null);
-  const [loadScene, setLoadScene] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      if (window.scrollY > 2) setLoadScene(true);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const el = layer.current;
@@ -114,16 +104,15 @@ export function ShowcaseLayer() {
     const place = () => {
       const W = el.clientWidth;
       const H = el.clientHeight;
-      const stacked = isStackedViewport(W, H);
       const bl = blockRect("image", W, H);
       const gl = blockRect("glass", W, H);
       const set = (k: string, v: number) => el.style.setProperty(k, `${v}px`);
       set("--sc-bx", bl.x);
       set("--sc-bw", bl.w);
-      set("--sc-fbot", H / 2 + bl.y + bl.h / 2 + (stacked ? 20 : 30)); // titre au-dessus des images
+      set("--sc-fbot", H / 2 + bl.y + bl.h / 2 + 30); // titre au-dessus des images
       set("--sc-gx", gl.x);
       set("--sc-gw", gl.w);
-      set("--sc-gbot", H / 2 + gl.y + gl.h / 2 + (stacked ? 22 : 30)); // titre au-dessus des verres (Synopsis)
+      set("--sc-gbot", H / 2 + gl.y + gl.h / 2 + 30); // titre au-dessus des verres (Synopsis)
 
       // footer plus court que l'écran : centré ; plus long : calé en haut (il défile ensuite)
       if (footer && slide) {
@@ -339,11 +328,9 @@ export function ShowcaseLayer() {
       className="showcase pointer-events-none absolute inset-0 z-[60] overflow-hidden text-[#f4f1ea]"
     >
       <div className="sc-stage sc-stage--gl">
-        {loadScene && (
-          <Suspense fallback={null}>
-            <Showcase3D />
-          </Suspense>
-        )}
+        <Suspense fallback={null}>
+          <Showcase3D />
+        </Suspense>
       </div>
 
       <div className="sc-filters z-30 px-3 opacity-0">

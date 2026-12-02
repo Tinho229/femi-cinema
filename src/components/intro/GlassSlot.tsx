@@ -15,7 +15,7 @@ import {
   type Texture,
 } from "three";
 import { HERO_DIM, showcaseState } from "@/lib/showcaseState";
-import { N_PROJECTS, isStackedViewport, projectAt, slotRect, transition } from "@/lib/showcaseLayout";
+import { N_PROJECTS, projectAt, slotRect, transition } from "@/lib/showcaseLayout";
 import { PROJECTS, type Note } from "@/lib/showcaseContent";
 import { drawGlassText, GLASS_TEXT_H, GLASS_TEXT_W, loadGlassFonts } from "@/lib/glassText";
 
@@ -294,9 +294,8 @@ export function GlassSlot({ i, project, phase = 0 }: Props) {
     if (!m || !mt) return;
 
     const { spread, bg, step } = showcaseState;
-    const stacked = isStackedViewport(size.width, size.height);
-    const slot = slotRect("glass", i, size.width, spread, size.height, stacked ? step : 0);
-    m.visible = spread > 0.001 && (!stacked || Math.abs(slot.x) < size.width);
+    const slot = slotRect("glass", i, size.width, spread, size.height);
+    m.visible = spread > 0.001;
     if (!m.visible) return;
 
     const pad = slot.h * 0.14;
@@ -309,17 +308,10 @@ export function GlassSlot({ i, project, phase = 0 }: Props) {
     const bh = (viewRatio > imgRatio ? size.width / imgRatio : size.height) * 1.02;
 
     const u = mt.uniforms;
-    if (stacked) {
-      u.tTextA.value = texts[project];
-      u.tTextB.value = texts[project];
-      u.uT.value = 0;
-    } else {
-      // textes : actuel (A) et suivant (B)
-      const { cur, t } = transition(step);
-      u.tTextA.value = texts[projectAt(project, cur, 0)];
-      u.tTextB.value = texts[projectAt(project, cur, 1)];
-      u.uT.value = t;
-    }
+    const { cur, t } = transition(step);
+    u.tTextA.value = texts[projectAt(project, cur, 0)];
+    u.tTextB.value = texts[projectAt(project, cur, 1)];
+    u.uT.value = t;
     u.uBgSize.value.set(bw, bh);
     u.uSize.value.set(slot.w, slot.h);
     u.uPad.value = pad;
@@ -333,7 +325,7 @@ export function GlassSlot({ i, project, phase = 0 }: Props) {
 
     u.uOpacity.value = spread;
     u.uTextAlpha.value = MathUtils.smoothstep(spread, 0.55, 1);
-    u.uTime.value = reduced || stacked ? 0 : state.clock.elapsedTime + phase;
+    u.uTime.value = reduced ? 0 : state.clock.elapsedTime + phase;
   });
 
   return (
