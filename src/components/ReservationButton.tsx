@@ -83,10 +83,10 @@ export default function ReservationButton() {
         : parts[0];
     const pickupText =
       pickup === "reception"
-        ? "récupérerai mes tickets à la réception de l&apos;Hôtel Mavilla"
+        ? "récupérerai mes tickets à la réception de l'Hôtel Mavilla"
         : `me faire livrer à ${address}`;
     const msg = `Bonjour, je souhaite réserver ${ticketsText}, soit un montant total de ${total} F CFA. Je procéderai au paiement par ${payment} et ${pickupText}. La réservation est au nom de ${name}`;
-    const phone = process.env.NEXT_PUBLIC_RESERVATION_WHATSAPP || "2290164458812";
+    const phone = process.env.NEXT_PUBLIC_RESERVATION_WHATSAPP || "229147244056";
     window.open(
       `https://api.whatsapp.com/send/?phone=${phone}&text=${encodeURIComponent(msg)}`,
       "_blank",
