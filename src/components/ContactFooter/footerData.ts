@@ -29,8 +29,8 @@ export const footerData = {
   mainImage: "/images/footer/main.jpg",
 
   contactTitle: "CONTACT",
-  addressLabel: "ADDRESS",
-  address: ["Hôtel Mavilla, Cotonou, Bénin"],
+  addressLabel: "ADDRESSE",
+  address: ["Hôtel Mavilla, situé à Akpakpa (Lom-Nava), Cotonou, Bénin"],
 
   phoneLabel: "TELEPHONE",
   phone: "+229 01 47 24 40 56",
