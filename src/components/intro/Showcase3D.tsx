@@ -17,6 +17,7 @@ import {
   FOCUS,
   LAYOUT,
   N_PROJECTS,
+  isStackedViewport,
   projectAt,
   slotRect,
   transition,
@@ -142,6 +143,14 @@ function Card({ i }: { i: number }) {
     if (!m || !mt) return;
     const { zoom, spread, step } = showcaseState;
     const u = mt.uniforms;
+
+    // Mobile (empilé) : tous les emplacements tombent au même endroit.
+    // On ne garde que la carte FOCUS pour que l'image affichée soit la bonne.
+    const stacked = isStackedViewport(size.width, size.height);
+    if (stacked && !intro) {
+      m.visible = false;
+      return;
+    }
 
     const { cur, t } = transition(step);
     const a = projectAt(i, cur, 0);

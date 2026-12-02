@@ -8,9 +8,16 @@ import { MAX_STEP, blockRect } from "@/lib/showcaseLayout";
 import { PROJECTS } from "@/lib/showcaseContent";
 import { addGalleryTimeline } from "@/components/transformation/galleryTimeline";
 
-const Showcase3D = dynamic(() => import("./Showcase3D").then((m) => ({ default: m.Showcase3D })), {
-  ssr: false,
-});
+const Showcase3D = dynamic(
+  () =>
+    import("./Showcase3D").then((m) => {
+      if (!m.Showcase3D) {
+        console.error("[ShowcaseLayer] exports de ./Showcase3D :", Object.keys(m));
+      }
+      return { default: m.Showcase3D };
+    }),
+  { ssr: false }
+);
 
 /* Défilement par unité de timeline (en % de la hauteur d'écran). Plus d'histoires
    = plus de scroll, sans que chaque transition soit raccourcie. */

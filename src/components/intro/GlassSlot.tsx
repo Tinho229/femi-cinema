@@ -15,7 +15,14 @@ import {
   type Texture,
 } from "three";
 import { HERO_DIM, showcaseState } from "@/lib/showcaseState";
-import { N_PROJECTS, projectAt, slotRect, transition } from "@/lib/showcaseLayout";
+import {
+  FOCUS,
+  N_PROJECTS,
+  isStackedViewport,
+  projectAt,
+  slotRect,
+  transition,
+} from "@/lib/showcaseLayout";
 import { PROJECTS, type Note } from "@/lib/showcaseContent";
 import { drawGlassText, GLASS_TEXT_H, GLASS_TEXT_W, loadGlassFonts } from "@/lib/glassText";
 
@@ -295,7 +302,12 @@ export function GlassSlot({ i, project, phase = 0 }: Props) {
 
     const { spread, bg, step } = showcaseState;
     const slot = slotRect("glass", i, size.width, spread, size.height);
-    m.visible = spread > 0.001;
+
+    // Mobile (empilé) : tous les verres tombent au même endroit.
+    // On ne garde que le verre FOCUS, celui qui correspond à l'image affichée.
+    m.visible =
+      spread > 0.001 &&
+      !(isStackedViewport(size.width, size.height) && i !== FOCUS);
     if (!m.visible) return;
 
     const pad = slot.h * 0.14;
