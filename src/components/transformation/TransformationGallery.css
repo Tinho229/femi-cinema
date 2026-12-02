@@ -201,6 +201,7 @@
     margin: 0;
     font-family: var(--font-display), Georgia, serif;
     font-size: clamp(20px, 1.8vw, 28px);
+    
     line-height: 1.15;
     color: var(--tg-ink);
 }

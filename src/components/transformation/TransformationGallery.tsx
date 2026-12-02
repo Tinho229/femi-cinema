@@ -22,18 +22,18 @@ export function TransformationGallery() {
 
       <div className="tg-inner">
         <div className="tg-left">
-          <p className="tg-eyebrow">
+          <p className="tg-eyebrow !font-bold ">
             <i aria-hidden="true" />
             {GALLERY_EYEBROW}
           </p>
 
-          <h2 className="tg-title">
+          <h2 className="tg-title !font-semibold ">
             {GALLERY_TITLE.map((line) => (
               <span key={line}>{line}</span>
             ))}
           </h2>
 
-          <p className="tg-lead">
+          <p className="tg-lead !font-medium ">
             Le 22 Décembre, découvre avec
             <br />
             Nous le <strong>retour glorieux de Fèmi </strong>.
@@ -86,21 +86,21 @@ export function TransformationGallery() {
           <div className="tg-dial__center">
             {TESTIMONIALS.map((item, i) => (
               <article key={`${item.name}-${i}`} className="tg-dial__item">
-                <p className="tg-name">{item.name}</p>
+                <p className="tg-name !font-semibold ">{item.name}</p>
 
                 <p className="tg-quote">“{item.quote}”</p>
 
                 <dl className="tg-meta">
                   <div>
-                    <dt >Focus :</dt>
+                    <dt className="!font-semibold ">Focus :</dt>
                     <dd>{item.program}</dd>
                   </div>
                   <div>
-                    <dt >Impact :</dt>
+                    <dt className="!font-semibold " >Impact :</dt>
                     <dd>{item.result}</dd>
                   </div>
                   <div>
-                    <dt>Initiative :</dt>
+                    <dt className="!font-semibold ">Initiative :</dt>
                     <dd>{item.duration}</dd>
                   </div>
                 </dl>

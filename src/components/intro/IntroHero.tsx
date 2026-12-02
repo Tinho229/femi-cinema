@@ -307,11 +307,11 @@ export function IntroHero() {
             className="title-end__line mx-auto mb-4 h-px w-16 bg-gradient-to-r from-transparent via-[#f4f1ea]/80 to-transparent sm:mb-5 sm:w-24"
           />
 
-          <h1 className="tx-display !font-semibold [-webkit-text-stroke:0.018em_currentColor] [paint-order:stroke_fill] mb-3 text-[clamp(38px,6vw,78px)] leading-none tracking-[0.04em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.95),0_1px_6px_rgba(0,0,0,0.95)] [@media(max-height:480px)]:text-[clamp(28px,4.5vw,44px)]">
+          <h1 className="tx-display !font-bold [-webkit-text-stroke:0.018em_currentColor] [paint-order:stroke_fill] mb-3 text-[clamp(38px,6vw,78px)] leading-none tracking-[0.04em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.95),0_1px_6px_rgba(0,0,0,0.95)] [@media(max-height:480px)]:text-[clamp(28px,4.5vw,44px)]">
             FÈMI
           </h1>
 
-          <p className="tx-display text-[clamp(20px,3vw,38px)] leading-[1.22] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.95),0_1px_6px_rgba(0,0,0,0.95)] [@media(max-height:480px)]:text-[clamp(17px,2.6vw,26px)]">
+          <p className="tx-display !font-semibold  text-[clamp(20px,3vw,38px)] leading-[1.22] text-white  [text-shadow:0_2px_24px_rgba(0,0,0,0.95),0_1px_6px_rgba(0,0,0,0.95)] [@media(max-height:480px)]:text-[clamp(17px,2.6vw,26px)]">
             Le 22 décembre, ta fille ou toi même mérite de voir à quoi ressemble une femme qui ose, qui agit et qui inspire.
           </p>
 
@@ -325,8 +325,8 @@ export function IntroHero() {
       {/* Invite à défiler, visible quand l'intro est terminée jusqu'au premier scroll */}
       {done && !scrolled && (
         <div className="scroll-hint pointer-events-none absolute bottom-4 left-4 z-20 flex items-center justify-start md:bottom-8 md:left-8">
-          <div className="flex items-center gap-3 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 text-xs font-medium text-[#f4f1ea] backdrop-blur-sm">
-            <span>Faites défiler</span>
+          <div className="flex items-center  gap-3 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 text-xs font-medium text-[#f4f1ea] backdrop-blur-sm">
+            <span className="!font-semibold ">Faites défiler</span>
             <span className="h-px w-8 animate-pulse bg-[#f4f1ea]/85 md:w-10" />
           </div>
         </div>
