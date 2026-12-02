@@ -18,7 +18,9 @@ export default function SmoothScroll() {
       window.matchMedia("(pointer: coarse)").matches;
 
     const lenis = new Lenis({
-      lerp: isTouchDevice ? 0.28 : 0.14,
+      lerp: isTouchDevice ? 0.34 : 0.18,
+      wheelMultiplier: 1.15,
+      touchMultiplier: 1.35,
       // Sur mobile, Lenis doit écouter le document pour intercepter
       // les events touch avant que le navigateur ne les traite.
       eventsTarget: typeof window !== "undefined" ? window : undefined,

@@ -72,15 +72,20 @@ export function TransformationGallery() {
             />
           </svg>
 
-          {/* Au centre du demi-cercle : le chiffre et le texte qui changent au scroll */}
+          {/* Numéro à l'extérieur du demi-cercle (haut gauche) */}
+          <div className="tg-dial__nums" aria-hidden="true">
+            {TESTIMONIALS.map((item, i) => (
+              <div key={`num-${item.name}-${i}`} className="tg-dial__num">
+                {String(i + 1).padStart(2, "0")}
+                <span> / {String(TESTIMONIALS.length).padStart(2, "0")}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* À l'intérieur du demi-cercle : uniquement les textes, bien décollés du contour */}
           <div className="tg-dial__center">
             {TESTIMONIALS.map((item, i) => (
               <article key={`${item.name}-${i}`} className="tg-dial__item">
-                <div className="tg-dial__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                  <span> / {String(TESTIMONIALS.length).padStart(2, "0")}</span>
-                </div>
-
                 <p className="tg-name">{item.name}</p>
 
                 <p className="tg-quote">“{item.quote}”</p>

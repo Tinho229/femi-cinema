@@ -4,10 +4,10 @@ import { addTextReveal } from "@/lib/textReveal";
 /* Durées en unités de timeline (1 unité = SCROLL_PER_UNIT % d'écran de scroll,
    voir ShowcaseLayer.tsx). */
 export const GALLERY_TIMING = {
-  enter: 2,
-  hold: 0.9,
-  rise: 1.5,
-  exit: 2,
+  enter: 1.4,
+  hold: 0.45,
+  rise: 0.95,
+  exit: 1.4,
   overlap: 0.45,
 } as const;
 
@@ -26,19 +26,24 @@ export function addGalleryTimeline(tl: gsap.core.Timeline, root: HTMLElement) {
 
   const { enter, hold, rise, exit, overlap } = GALLERY_TIMING;
   const items = gsap.utils.toArray<HTMLElement>(".tg-dial__item", layer);
+  const nums = gsap.utils.toArray<HTMLElement>(".tg-dial__num", layer);
   const orb = layer.querySelector<SVGCircleElement>(".tg-dial__orb");
 
   // 1. La section monte d'un seul bloc
   tl.fromTo(layer, { yPercent: 100 }, { yPercent: 0, duration: enter, ease: "power3.out" }, 0);
   tl.set(layer, { visibility: "visible" }, 0);
 
-  addTextReveal(tl, layer.querySelector(".tg-left"), enter * 0.4, { duration: 1, amount: 0.9 });
+  addTextReveal(tl, layer.querySelector(".tg-left"), enter * 0.35, { duration: 0.85, amount: 0.7 });
 
-  // État initial : item 0 visible, les autres masqués
+  // État initial : item 0 et numéro 0 visibles, les autres masqués
   items.forEach((item, i) => {
-    gsap.set(item, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 24 });
+    gsap.set(item, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 20 });
+  });
+  nums.forEach((num, i) => {
+    gsap.set(num, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 16 });
   });
 
+  const steps = Math.max(1, items.length - 1);
   const setOrbAt = (p: number) => {
     if (!orb) return;
     const angle = START_ANGLE + (END_ANGLE - START_ANGLE) * p;
@@ -49,10 +54,11 @@ export function addGalleryTimeline(tl: gsap.core.Timeline, root: HTMLElement) {
 
   // 2. Au scroll : le cercle transparent glisse sur le périmètre et le chiffre + texte changent
   let t = enter + hold;
-  const steps = Math.max(1, items.length - 1);
 
   items.slice(1).forEach((item, idx) => {
     const prev = items[idx];
+    const num = nums[idx + 1];
+    const prevNum = nums[idx];
     const progressState = { p: idx / steps };
     const nextP = (idx + 1) / steps;
 
@@ -67,13 +73,23 @@ export function addGalleryTimeline(tl: gsap.core.Timeline, root: HTMLElement) {
       t
     );
 
-    tl.to(prev, { opacity: 0, y: -22, duration: rise * 0.45, ease: "power2.in" }, t);
+    tl.to(prev, { opacity: 0, y: -20, duration: rise * 0.45, ease: "power2.in" }, t);
     tl.fromTo(
       item,
-      { opacity: 0, y: 24 },
+      { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: rise * 0.55, ease: "power2.out" },
       t + rise * 0.35
     );
+
+    if (prevNum && num) {
+      tl.to(prevNum, { opacity: 0, y: -16, duration: rise * 0.45, ease: "power2.in" }, t);
+      tl.fromTo(
+        num,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: rise * 0.55, ease: "power2.out" },
+        t + rise * 0.35
+      );
+    }
 
     t += rise + hold;
   });

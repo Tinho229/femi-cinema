@@ -66,9 +66,9 @@ export default function ContactFooter() {
           <h3 className="cf-card__title">NOTE D’INTENTION</h3>
           <div className="cf-intention__content">
             <p className="cf-intention__title">{PROJECTS[4].note.title}</p>
+            <span className="cf-intention__rule" aria-hidden="true" />
             <p className="cf-intention__body">{PROJECTS[4].note.body}</p>
           </div>
-          <p className="cf-intention__foot">{PROJECTS[4].note.foot}</p>
         </section>
         
 
