@@ -6,6 +6,7 @@ import "./globals.css";
 import "./typography.css";
 
 import { SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 const SHARE = "Avant-première exclusive du film Fèmi le 22 décembre 2026 à 19h, Hôtel Mavilla, Cotonou. Réservez vos places en ligne.";
 
@@ -80,6 +81,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT) }} />
         {children}
         <ReservationButton />
+        <Analytics />
       </body>
     </html>
   );
