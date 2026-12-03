@@ -4,17 +4,17 @@ export const footerData = {
   title: "GET IN\nTOUCH",
   
 
-  openingTitle: "AVANT-PREMIÈRE EXCLUSIVE",
+  openingTitle: "Avant-première exclusive",
   openingHours: [
-    { day: "Date", hours: "22 Décembre 2026" },
-    { day: "Heure", hours: "19H" },
+    { day: "Date", hours: "22 décembre 2026" },
+    { day: "Heure", hours: "19h" },
     { day: "Lieu", hours: "Cotonou — Hôtel Mavilla" },
   ],
   ticketTitle: "Tarifs",
   tickets: [
-    { category: "STANDARD", price: "5 000 F" },
+    { category: "Standard", price: "5 000 F" },
     { category: "VIP", price: "10 000 F" },
-    { category: "PRESTIGE", price: "15 000 F" },
+    { category: "Prestige", price: "15 000 F" },
   ],
   reservationPhone: "+229 01 47 24 40 56",
   tagline: "Billets également disponibles à la réception de l'Hôtel Mavilla.",
@@ -28,17 +28,17 @@ export const footerData = {
 
   mainImage: "/images/footer/main.jpg",
 
-  contactTitle: "CONTACT",
-  addressLabel: "ADDRESSE",
+  contactTitle: "Contact",
+  addressLabel: "Adresse",
   address: ["Hôtel Mavilla, situé à Akpakpa (Lom-Nava), Cotonou, Bénin"],
 
-  phoneLabel: "TELEPHONE",
+  phoneLabel: "Téléphone",
   phone: "+229 01 47 24 40 56",
 
-  emailLabel: "EMAIL",
+  emailLabel: "E-mail",
   email: "hotelmavilla@yahoo.com",
 
-  followLabel: "SITE",
+  followLabel: "Site",
   socials: [
     { label: "Mavilla", href: "https://hotelmavillacotonou.com" }
   ],
@@ -48,12 +48,7 @@ export const footerData = {
   site: { label: "LEBIATECH", href: "https://lebiatech.com" }, // TODO : URL exacte du site
   copyright: "© 2026 LEBIATECH",
 
-  // TODO : remplace les "#" par les vrais liens des pages LEBIATECH
-  networks: [
-    { id: "linkedin" as const, label: "LinkedIn", href: "https://www.linkedin.com/company/lebiatech" },
-    { id: "facebook" as const, label: "Facebook", href: "https://www.facebook.com/profile.php?id=61588115761284" },
-    { id: "tiktok" as const, label: "TikTok", href: "https://www.tiktok.com/@lebiatechsolutions" },
-  ],
+  production: { label: "AZAH Production", handle: "@azahproduction", href: "https://www.instagram.com/azahproduction/", logo: "/images/azah-logo.webp" },
 
   
 };

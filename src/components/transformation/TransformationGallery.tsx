@@ -34,9 +34,9 @@ export function TransformationGallery() {
           </h2>
 
           <p className="tg-lead !font-medium ">
-            Le 22 Décembre, découvre avec
+            Le 22 décembre, découvrez avec
             <br />
-            Nous le <strong>retour glorieux de Fèmi </strong>.
+            nous le <strong>retour glorieux de Fèmi</strong>.
           </p>
         </div>
 

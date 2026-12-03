@@ -8,6 +8,8 @@ const PRICES: Record<string, number> = {
   Prestige: 15000,
 };
 
+const fcfa = (n: number) => `${n.toLocaleString("fr-FR")} F`;
+
 const TYPES = ["Standard", "VIP", "Prestige"];
 
 export default function ReservationButton() {
@@ -75,7 +77,7 @@ export default function ReservationButton() {
 
   const submit = () => {
     const parts = TYPES.filter((t) => (qtys[t] || 0) > 0).map(
-      (t) => `${qtys[t]} tickets ${t} à ${PRICES[t]} F`
+      (t) => `${qtys[t]} tickets ${t} à ${fcfa(PRICES[t])}`
     );
     const ticketsText =
       parts.length > 1
@@ -86,7 +88,7 @@ export default function ReservationButton() {
     ? "et récupérerai mes billets auprès de l'accueil de l'Hôtel"
     : `et souhaiterais bénéficier d'une livraison à l'adresse suivante : ${address}`;
 
-const msg = `Bonjour, je souhaite réserver ${ticketsText}, pour un montant total de ${total} F CFA. Je souhaite effectuer mon règlement par ${payment} ${pickupText}. La réservation est au nom de ${name}. Je vous remercie par avance.`;
+const msg = `Bonjour, je souhaite réserver ${ticketsText}, pour un montant total de ${fcfa(total)} CFA. Je souhaite effectuer mon règlement par ${payment} ${pickupText}. La réservation est au nom de ${name}. Je vous remercie par avance.`;
     const phone = process.env.NEXT_PUBLIC_RESERVATION_WHATSAPP || "2290147244056";
     window.open(
       `https://api.whatsapp.com/send/?phone=${phone}&text=${encodeURIComponent(msg)}`,
@@ -118,24 +120,24 @@ const msg = `Bonjour, je souhaite réserver ${ticketsText}, pour un montant tota
           }`}
       >
         <div className="hidden md:flex md:max-w-2xl md:flex-1 md:flex-col md:justify-center md:gap-5 md:text-left">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e8d5a3]">
-            Avant-première exclusive · 22 Décembre 2026
+          <span className="text-sm font-semibold tracking-[0.04em] text-[#e8d5a3]">
+            Avant-première exclusive, le 22 décembre 2026
           </span>
           <h2 className="tx-display text-4xl leading-[1.08] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.9)] lg:text-5xl xl:text-6xl">
             FÈMI — Réservez votre place
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-white/90 lg:text-lg">
-            Vivez l&apos;avant-première à l&apos;Hôtel Mavilla, Cotonou, dès 19H. Sélectionnez vos billets et confirmez votre réservation directement sur WhatsApp.
+            Vivez l&apos;avant-première à l&apos;Hôtel Mavilla, Cotonou, dès 19h. Sélectionnez vos billets et confirmez votre réservation directement sur WhatsApp.
           </p>
           <div className="mt-1 flex flex-wrap gap-3 text-sm text-white/90">
             <span className="rounded-full border border-white/20 bg-white/5 px-4 py-1.5">
-              Standard · 5 000 F
+              Standard, 5 000 F
             </span>
             <span className="rounded-full border border-white/20 bg-white/5 px-4 py-1.5">
-              VIP · 10 000 F
+              VIP, 10 000 F
             </span>
             <span className="rounded-full border border-[#e8d5a3]/50 bg-[#e8d5a3]/10 px-4 py-1.5 text-[#fff3cc]">
-              Prestige · 15 000 F
+              Prestige, 15 000 F
             </span>
           </div>
         </div>
@@ -166,7 +168,7 @@ const msg = `Bonjour, je souhaite réserver ${ticketsText}, pour un montant tota
           >
             {TYPES.map((t) => (
               <div key={t} className="flex items-center justify-between gap-3">
-                <span className="w-40 text-sm">{t} — {PRICES[t]} F</span>
+                <span className="w-40 text-sm">{t}, {fcfa(PRICES[t])}</span>
                 <input
                   type="number"
                   min={0}
@@ -183,7 +185,7 @@ const msg = `Bonjour, je souhaite réserver ${ticketsText}, pour un montant tota
             ))}
 
             {hasTickets && (
-              <p className="text-right font-semibold">Total : {total} F</p>
+              <p className="text-right font-semibold">Total : {fcfa(total)}</p>
             )}
 
             <button

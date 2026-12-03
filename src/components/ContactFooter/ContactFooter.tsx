@@ -63,7 +63,7 @@ export default function ContactFooter() {
 
         {/* Note d'intention (remplace les 4 images du footer) */}
         <section className="cf-card cf-intention">
-          <h3 className="cf-card__title">NOTE D’INTENTION</h3>
+          <h3 className="cf-card__title">Note d’intention</h3>
           <div className="cf-intention__content">
             <p className="cf-intention__title">{PROJECTS[4].note.title}</p>
             <span className="cf-intention__rule" aria-hidden="true" />
@@ -106,18 +106,34 @@ export default function ContactFooter() {
               <a href={`tel:${footerData.phone}`}>{footerData.phone}</a>
             </div>
           </div>
+
+          <p className="cf-contact__credits">
+            <a href={footerData.production.href} target="_blank" rel="noreferrer" className="cf-azah">
+              <img src={footerData.production.logo} alt="Logo AZAH Production" width={40} height={42} />
+              {footerData.production.label} sur Instagram ↗
+            </a>
+            <a href="/mentions-legales">Mentions légales</a>
+          </p>
         </section>
 
         {/* Barre du bas : 4 petites portions */}
         <div className="cf-legal">
+          <a className="cf-legal__cell cf-legal__site cf-legal__mentions" href="/mentions-legales">
+            <span className="cf-legal__name">Mentions légales</span>
+          </a>
           <a
             className="cf-legal__cell cf-legal__site"
-            href={footerData.site.href}
+            href={footerData.production.href}
             target="_blank"
             rel="noreferrer"
           >
-            <span className="cf-legal__name">{footerData.site.label} ↗</span>
-            <span className="cf-legal__copy">{footerData.copyright}</span>
+            <span className="cf-azah">
+              <img src={footerData.production.logo} alt="Logo AZAH Production" width={44} height={46} />
+              <span className="cf-azah__text">
+                <span className="cf-legal__name">{footerData.production.label} ↗</span>
+                <span className="cf-legal__copy">Instagram {footerData.production.handle}</span>
+              </span>
+            </span>
           </a>
 
         </div>

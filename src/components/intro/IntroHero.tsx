@@ -111,7 +111,7 @@ export function IntroHero() {
         defaults: { ease: "power3.out" },
         onComplete: () => {
           setDone(true);
-          (window as any).__introDone = true;
+          (window as Window & { __introDone?: boolean }).__introDone = true;
           // Débloque le scroll (écouté par <SmoothScroll />)
           window.dispatchEvent(new Event("intro:done"));
         },
@@ -257,7 +257,7 @@ export function IntroHero() {
               className="text-xs font-medium text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] md:text-[13px]"
             />
             <Line
-              text="AGOÏ Ingrid/ AGOÏ Godthanks"
+              text="AGOÏ Ingrid, AGOÏ Godthanks"
               className="tx-display mt-1 text-[15px] leading-snug text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] md:text-base"
             />
           </div>
@@ -312,7 +312,7 @@ export function IntroHero() {
           </h1>
 
           <p className="tx-display !font-semibold  text-[clamp(20px,3vw,38px)] leading-[1.22] text-white  [text-shadow:0_2px_24px_rgba(0,0,0,0.95),0_1px_6px_rgba(0,0,0,0.95)] [@media(max-height:480px)]:text-[clamp(17px,2.6vw,26px)]">
-            Le 22 décembre, ta fille ou toi même mérite de voir à quoi ressemble une femme qui ose, qui agit et qui inspire.
+            Le 22 décembre, vous et votre fille méritez de voir à quoi ressemble une femme qui ose, qui agit et qui inspire.
           </p>
 
           <div
